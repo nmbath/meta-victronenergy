@@ -13,12 +13,12 @@ PACKAGE_ARCH:container-gx = "${MACHINE_ARCH}"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = " \
-    gitsm://github.com/victronenergy/venus-platform.git;branch=master;protocol=ssh;user=git \
+    gitsm://github.com/nmbath/venus-platform.git;branch=mbath/testing;protocol=https \
     file://can.inc \
     file://venus_dbus_bridge_template.conf \
     file://venus_rpc_bridge_template.conf \
 "
-SRCREV = "0263a6211cfd059c4269366dc33a062fbfa35292"
+SRCREV = "d13018e1ecac8f4c6a00483d2c1fe523c31d47ae"
 S = "${WORKDIR}/git"
 
 DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/venus-platform"
