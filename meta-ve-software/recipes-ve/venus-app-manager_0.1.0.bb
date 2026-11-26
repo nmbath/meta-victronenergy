@@ -5,8 +5,9 @@ app files by hand (vam) or from a phone or browser through file exchange."
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=876b44dded698736d08769eeb7c62258"
 
+# TEMP: the repository is private, so it is fetched over ssh.
 SRC_URI = " \
-    gitsm://github.com/victronenergy/venus-app-manager.git;branch=master;protocol=https \
+    gitsm://github.com/victronenergy/venus-app-manager.git;branch=master;protocol=ssh;user=git \
     file://start-venus-app-manager.sh \
 "
 SRCREV = "ade09df97763a3331e5377c643f1c7100b5de910"
