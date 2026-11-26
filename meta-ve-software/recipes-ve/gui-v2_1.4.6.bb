@@ -40,11 +40,13 @@ RDEPENDS:${DAEMON_PN} = "${PN}"
 DAEMONTOOLS_SCRIPT = ". /etc/profile.d/qt6.sh && exec ${@softlimit(d, data=768000000, stack=1000000, all=768000000)} ${bindir}/venus-gui-v2"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
+# TEMP: the app manager and Container GX changes are only on the fork, at
+# tag v1.4.6-app-manager1.
 SRC_URI = " \
-    gitsm://github.com/victronenergy/gui-v2.git;branch=main;protocol=ssh;user=git \
+    gitsm://github.com/nmbath/gui-v2.git;branch=mbath/venus-app-manager;protocol=ssh;user=git \
     file://0001-GUI-plugins-install-gui-v2-plugin-compiler.py-as-a-p.patch \
 "
-SRCREV = "85cba0205aa65f46fc5e72462446e52118a01466"
+SRCREV = "f092a36e49f961adf4ce8905588a2bfe5b370768"
 S = "${WORKDIR}/git"
 
 do_install:append() {
